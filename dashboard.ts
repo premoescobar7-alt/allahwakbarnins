@@ -13,7 +13,7 @@ section{background:#12142f;border:1px solid #2c2f5c;border-radius:16px;padding:1
 <div data-t=Settings><section>Bilis ng reply<select id=speed><option>fast<option>normal<option>slow</select>Max replies / oras (0 = walang limit)<input id=maxHour type=number>Max replies / araw<input id=maxDay type=number>
 <label><input type=checkbox id=troll> Troll replies (random asar)</label><label><input type=checkbox id=seen> Mark as seen</label><label><input type=checkbox id=quiet> Quiet hours (Asia/Manila)</label>Start<input id=quietStart type=time>End<input id=quietEnd type=time><button class=p onclick="settings()">Save settings</button></section>
 <section><h3>Mga admin</h3><textarea id=admins placeholder="Facebook ID, isa kada linya"></textarea><button class=p onclick="act('admins',admins.value)">Save admins</button></section></div>
-<div data-t=Session><section><h3>Facebook session</h3><textarea id=cookie rows=7 placeholder="Paste cookie / appstate (JSON array o c_user=...; xs=...)"></textarea><button class=p onclick="act('session',cookie.value).then(ok=>{if(ok)cookie.value=''})">Save & connect</button></section></div>
+<div data-t=Session><section><h3>Facebook session</h3><textarea id=cookie rows=7 placeholder="Paste cookie / appstate (JSON array o c_user=...; xs=...)"></textarea><button class=p onclick="act('session',$('cookie').value).then(ok=>{if(ok)$('cookie').value=''})">Save & connect</button></section></div>
 <div data-t=Activity><section id=logs style="white-space:pre-wrap"></section></div>
 <div data-t=Commands><section style="white-space:pre-line">!help, !roast @user
 !stopme / !joinme (kahit sino)
