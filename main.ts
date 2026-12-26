@@ -6,7 +6,7 @@ const startDashboard = require("./dashboard.ts");
 const PREFIX = "!";
 const DATA = "data.json";
 const db: any = {
-  settings: { speed: "fast", maxHour: 60, maxDay: 500, troll: false, seen: true, typing: true, selfReact: true, reactChance: 1, quiet: false, quietStart: "00:30", quietEnd: "07:30" },
+  settings: { speed: "slow", maxHour: 60, maxDay: 500, troll: false, seen: true, typing: true, selfReact: true, reactChance: 1, quiet: false, quietStart: "00:30", quietEnd: "07:30" },
   admins: [], threads: [], optout: [], appState: null,
   away: { on: false, message: "Hi! I can't reply right now, I'll get back to you soon.", ids: [] }, awaySent: {},
   names: ["Walang Patayan 💀", "Troll Zone 🤡", "Wag Seryoso 😂", "Ingay Lang 😭", "Celestial Lite ✨"], interval: 45,
