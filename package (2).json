@@ -1,0 +1,9 @@
+{
+  "name": "premobot",
+  "private": true,
+  "scripts": { "start": "tsx main.ts" },
+  "dependencies": {
+    "tsx": "4.20.6",
+    "ws3-fca": "3.5.2"
+  }
+}
