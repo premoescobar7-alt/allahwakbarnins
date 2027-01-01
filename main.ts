@@ -6,7 +6,7 @@ const startDashboard = require("./dashboard.ts");
 const PREFIX = "!";
 const DATA = "data.json";
 const db: any = {
-  settings: { speed: "fast", maxHour: 60, maxDay: 10000, troll: true, seen: true, typing: true, selfReact: true, reactChance: 1, quiet: false, quietStart: "00:30", quietEnd: "07:30" },
+  settings: { speed: "slow", maxHour: 60, maxDay: 10000, troll: true, seen: true, typing: true, selfReact: true, reactChance: 1, quiet: false, quietStart: "00:30", quietEnd: "07:30" },
   admins: [], threads: [], optout: [], appState: null,
   away: { on: false, message: "Hi! I can't reply right now, I'll get back to you soon.", ids: [] }, awaySent: {},
 };
@@ -47,8 +47,8 @@ function allowedNow() {
   if (s.maxDay && st.sent.length >= s.maxDay) return false;
   return !(s.maxHour && st.sent.filter((x: number) => now - x < 3600000).length >= s.maxHour);
 }
-// one speed only: slow, 10.5 seconds
-const interval = () => 10500;
+// one speed only: slow, 12.5 seconds
+const interval = () => 12000;
 function send(msg: any, threadID: string) {
   if (!allowedNow()) return;
   st.sent.push(Date.now());
@@ -85,7 +85,7 @@ function isSpam(key: string) {
 const lastAuto: Record<string, number> = {};
 
 // first letter capital, the rest small, emojis at the end
-const style = (text: string) => text.trim().toLowerCase().replace(/\p{L}/u, (c) => c.toUpperCase()) + " 🤣🤣🖕🏿";
+const style = (text: string) => text.trim().toLowerCase().replace(/\p{L}/u, (c) => c.toUpperCase()) + " 🤣🤣";
 
 async function onEvent(event: any) {
   if ((event.type !== "message" && event.type !== "message_reply") || !event.isGroup) return;
